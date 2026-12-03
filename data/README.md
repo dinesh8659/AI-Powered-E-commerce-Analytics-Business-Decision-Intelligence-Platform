@@ -1,20 +1,41 @@
-# Dataset setup
+# Data setup and governance
 
-This project uses the Olist Brazilian E-Commerce Public Dataset.
+## Source
 
-Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+[Brazilian E-Commerce Public Dataset by Olist (Kaggle)](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-## Steps
-
-1. Download the dataset from Kaggle.
-2. Extract the archive.
-3. Place the original CSV files in `data/raw/`.
-4. Keep source files unchanged; write cleaned outputs to `data/processed/`.
-
-The repository intentionally does not track raw or processed data files. This avoids large commits and keeps the repository focused on code, documentation, and reproducible analysis.
+Download the dataset from its original source and review the current licence and terms before use. The project does not redistribute the source data.
 
 ## Expected source tables
 
-The dataset distribution includes CSV files covering orders, customers, order items, products, sellers, payments, reviews, geolocation, and product-category translations. Confirm the exact filenames and columns against the downloaded release before writing ingestion code.
+The commonly distributed dataset contains CSV files for:
 
-Do not upload credentials, private customer data, or unrelated personal information.
+- customers
+- orders
+- order items
+- products
+- sellers
+- payments
+- order reviews
+- geolocation
+- product category name translation
+
+Verify the exact filenames, column names, encoding, row counts and date ranges in the downloaded release. Do not assume the source has not changed.
+
+## Local setup
+
+1. Download and extract the Kaggle archive.
+2. Place the original CSV files in `data/raw/`.
+3. Do not edit the raw files.
+4. Write cleaned outputs to `data/processed/`.
+5. Record any excluded rows, type conversions, deduplication rules and assumptions in the relevant notebook or documentation.
+
+Both data directories are git-ignored. Keep the `.gitkeep` files so the folder structure remains visible in Git.
+
+## Data handling rules
+
+- Do not commit raw or processed customer-level records.
+- Do not publish personal information or attempt to re-identify individuals.
+- Use aggregated outputs for screenshots and demonstrations.
+- Check the dataset licence and terms before publishing derived files.
+- Keep data dictionaries and code in Git; keep bulky data files outside Git.
