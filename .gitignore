@@ -1,12 +1,10 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-.Python
-build/
-dist/
 *.egg-info/
-.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Virtual environments
 .venv/
@@ -23,31 +21,33 @@ env/
 *.pem
 *.key
 
-# Data files (keep raw and processed datasets out of Git)
+# Local datasets (keep only documented placeholders in Git)
 data/raw/*
-data/processed/*
 !data/raw/.gitkeep
+data/processed/*
 !data/processed/.gitkeep
 
-# Model artifacts and large outputs
-models/
-artifacts/
-*.pkl
-*.joblib
-*.parquet
-*.feather
-
-# Logs and temporary files
+# Local exports and temporary files
 *.log
 logs/
 tmp/
 temp/
-
-# IDE / OS
-.vscode/
-.idea/
 .DS_Store
 Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Model artifacts: commit only deliberately selected, small artifacts
+# Do not commit large datasets, checkpoints, or credentials.
+artifacts/
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.pt
+*.pth
 
 # Power BI temporary/backup files
 *.pbix~
