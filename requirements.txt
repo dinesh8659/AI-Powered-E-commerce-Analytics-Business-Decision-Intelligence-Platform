@@ -1,4 +1,7 @@
-# Core data analysis
+# Install with: python -m pip install -r requirements.txt
+# Keep this file limited to dependencies used by the current project stages.
+
+# Data analysis
 pandas>=2.2,<3.0
 numpy>=1.26,<3.0
 scipy>=1.12
@@ -11,19 +14,18 @@ matplotlib>=3.8
 seaborn>=0.13
 plotly>=5.20
 
-# Database connectivity
+# Database and configuration
 SQLAlchemy>=2.0
 psycopg[binary]>=3.2
 python-dotenv>=1.0
 
 # Machine learning
 scikit-learn>=1.5
-xgboost>=2.0
 
-# Application layer (planned)
+# Application (used in later project stages)
 streamlit>=1.36
 fastapi>=0.112
 uvicorn[standard]>=0.30
 
-# Quality and testing
+# Testing and code quality
 pytest>=8.0
