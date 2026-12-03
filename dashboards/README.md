@@ -1,12 +1,27 @@
-# Dashboards
+# Power BI dashboards
 
-Store Power BI project files and supporting documentation here.
+The dashboard layer will translate validated analytical outputs into decision-ready views.
 
-Planned dashboard areas:
+## Planned reports
 
-- Executive overview: revenue, orders, average order value, and trends.
-- Customer analytics: repeat purchasing, RFM segments, and retention indicators.
-- Product and seller performance: category and seller contribution.
-- Operations: delivery performance and review indicators.
+### Executive overview
+Order volume, item sales value, freight, average order value and time trends. Labels must distinguish marketplace item value from accounting revenue.
 
-Document each KPI's definition, filters, date logic, and source table. Add screenshots or exported previews when useful. Do not commit temporary exports or sensitive data.
+### Customer analytics
+New versus repeat customer activity, purchase frequency, RFM segments and cohort trends where the source supports them.
+
+### Product and seller performance
+Category contribution, product mix, seller concentration and order-item trends.
+
+### Operations and customer experience
+Delivery intervals, late-delivery patterns and review-score distributions.
+
+## Publishing checklist
+
+- Define every KPI, numerator, denominator and date field.
+- Show units, currency and reporting period.
+- Include useful filters and clear titles.
+- Avoid misleading dual axes and unnecessary decoration.
+- Validate totals against SQL/Python.
+- Add screenshots to this folder only after reports are built.
+- Do not publish customer-level data or confidential credentials.
