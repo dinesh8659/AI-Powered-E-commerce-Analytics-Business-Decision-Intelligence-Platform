@@ -6,7 +6,7 @@ Notebooks are the project's executable analysis narrative. Run them in order aft
 
 | Notebook | Purpose |
 |---|---|
-| `01_dataset_inventory.ipynb` | File inventory, dimensions, columns, data types and table grain |
+| `01_data_understanding.ipynb` | File inventory, missingness, duplicates, date ranges and relationship checks |
 | `02_data_quality.ipynb` | Missing values, duplicate keys, invalid values and relationship checks |
 | `03_data_cleaning.ipynb` | Reproducible cleaning and curated outputs |
 | `04_sales_and_revenue_analysis.ipynb` | Orders, item sales, freight, payments and time trends with precise definitions |
@@ -16,7 +16,7 @@ Notebooks are the project's executable analysis narrative. Run them in order aft
 | `08_rfm_segmentation.ipynb` | RFM features, clustering and segment interpretation |
 | `09_delivery_modeling.ipynb` | Prediction feasibility, baseline, validation and error analysis |
 
-Notebooks should be added as each stage is implemented; this list is a plan, not a claim that the notebooks already exist.
+The Phase 3 notebook generates `reports/data_quality_report.md` after it is run locally. Notebooks should be added as each stage is implemented; this list is a plan, not a claim that the notebooks already exist.
 
 ## Notebook standards
 
