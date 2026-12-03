@@ -1,0 +1,29 @@
+# Core data analysis
+pandas>=2.2,<3.0
+numpy>=1.26,<3.0
+scipy>=1.12
+openpyxl>=3.1
+
+# Notebooks and visualisation
+jupyterlab>=4.2
+ipykernel>=6.29
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+
+# Database connectivity
+SQLAlchemy>=2.0
+psycopg[binary]>=3.2
+python-dotenv>=1.0
+
+# Machine learning
+scikit-learn>=1.5
+xgboost>=2.0
+
+# Application layer (planned)
+streamlit>=1.36
+fastapi>=0.112
+uvicorn[standard]>=0.30
+
+# Quality and testing
+pytest>=8.0
