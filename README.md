@@ -1,139 +1,137 @@
-# E-commerce Business Intelligence & Decision Platform
+# E-commerce Analytics & AI Recommendation System
 
-An end-to-end portfolio project exploring how marketplace data can be transformed into reliable commercial, customer, and operational decisions.
+A focused end-to-end portfolio project that turns Olist marketplace data into clear business findings and evidence-based recommendations.
 
-**Dataset:** Brazilian E-Commerce Public Dataset by Olist  
-**Status:** Foundation and project structure established; analytical implementation is in progress.
+**Dataset:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)  
+**Status:** In progress — currently in data understanding (Phase 3).
 
-> This repository is a work in progress. Findings, model scores, dashboard screenshots, and business recommendations will be published only after they have been generated and validated from the data.
+## The business problem
 
-## Business problem
+An e-commerce manager needs to understand what is happening across orders, products, customers and deliveries — and what actions may be worth testing.
 
-Marketplace teams need a joined-up view of sales, customers, products, sellers, payments, delivery performance, and customer feedback. These datasets are useful individually, but decision-making becomes difficult when definitions, time periods, and relationships are inconsistent.
+This project answers a small set of practical questions:
 
-This project will build a reproducible analytics workflow to answer questions such as:
+1. How are orders and item sales changing over time?
+2. Which product categories and sellers contribute most to item sales value?
+3. Which customers buy repeatedly, and which customer groups have different purchasing patterns?
+4. Where are delivery delays and poor review patterns concentrated?
+5. Based on these measured findings, what actions should the business investigate?
 
-- How do order volume, gross merchandise value, revenue proxies, and average order value change over time?
-- Which product categories and sellers contribute most to order-item sales?
-- How frequently do customers return, and what do customer value segments look like?
-- Where and when do delivery delays occur, and how are they associated with review scores?
-- Which operational or customer patterns deserve further investigation?
+**The final outcome:** a simple application that shows key findings and an AI-generated explanation with possible actions, supported by actual SQL/Python results.
 
-**Important metric note:** The Olist dataset is a historical marketplace dataset. It does not provide every accounting concept (for example, recognised net revenue, contribution margin, or current company profitability). Metrics will be named according to what the source data actually supports.
+## What we are building
 
-## Planned deliverables
+| Component | Purpose |
+|---|---|
+| Python + Pandas | Load, inspect, clean and analyse Olist data |
+| PostgreSQL + SQL | Store clean tables and calculate trusted business metrics |
+| Customer analytics | Build RFM customer profiles and a manageable segmentation model |
+| AI recommendation engine | Turn measured findings into evidence-backed actions to investigate |
+| Streamlit | Provide one simple interface for metrics, findings and recommendations |
 
-| Workstream | Deliverable | Evidence to publish |
-|---|---|---|
-| Data understanding | Source inventory, schema and relationship checks | Data dictionary and quality report |
-| Python analytics | Cleaning, EDA and reusable KPI calculations | Executable notebooks and tested modules |
-| SQL | Relational schema, transformations and business queries | SQL scripts with documented outputs |
-| Business intelligence | Executive, customer and operations dashboards | Power BI files and screenshots |
-| Machine learning | Customer segmentation; delivery modelling if suitable | Evaluation, validation and limitations |
-| GenAI | Grounded business Q&A / Text-to-SQL prototype | Evaluation examples and safety notes |
-| Application | Reproducible interactive demonstration | Setup guide and deployed demo, if available |
+No Power BI dashboard, separate prediction service, Text-to-SQL chatbot, RAG pipeline, or complex microservice architecture is required for this version.
 
-## Architecture
+## Simple end-to-end workflow
 
 ```mermaid
 flowchart TD
-    A[Olist CSV source tables] --> B[Python data validation and cleaning]
-    B --> C[Curated analytical tables]
-    C --> D[PostgreSQL]
-    C --> E[Jupyter analysis and feature engineering]
-    D --> F[SQL business analysis]
-    D --> G[Power BI dashboards]
-    E --> H[Machine learning experiments]
-    F --> I[Validated business metrics]
-    G --> J[Stakeholder insights]
-    H --> K[Model outputs]
-    I --> L[Decision support application]
-    K --> L
-    L --> M[Grounded AI assistant - planned]
+    A[Olist CSV files] --> B[Python: inspect and clean]
+    B --> C[PostgreSQL: clean tables]
+    C --> D[SQL: business metrics]
+    D --> E[Python: customer analysis and findings]
+    E --> F[Recommendation rules]
+    F --> G[LLM: explain evidence and suggest actions]
+    D --> H[Streamlit application]
+    G --> H
+    H --> I[Manager sees findings, evidence and suggested actions]
 ```
 
-The diagram describes the intended architecture, not a claim that every component is already implemented.
+**Important:** SQL and Python calculate the facts. The AI does not invent sales numbers or decide why something happened. It receives validated findings, explains them, and suggests actions clearly labelled as hypotheses to test.
 
-## Technology
+## Project phases
 
-- **Analysis:** Python, pandas, NumPy, Jupyter
-- **Visualisation:** Matplotlib, Seaborn, Plotly
-- **Database:** PostgreSQL, SQLAlchemy, psycopg
-- **Machine learning:** scikit-learn; additional libraries only when justified
-- **BI:** Power BI
-- **Application:** Streamlit; FastAPI for selected API endpoints
-- **Quality:** pytest, Git and GitHub
+| Phase | What we do | Deliverable |
+|---|---|---|
+| 1. Setup and dataset | Set up Python, download Olist and understand its tables | Project setup and data dictionary |
+| 2. Data quality and cleaning | Check missing values, duplicates, types, keys and clean the data | Reproducible cleaned datasets |
+| 3. Business analysis | Analyse sales, products, sellers, customers, deliveries and reviews in Python/SQL | A small set of validated KPIs and findings |
+| 4. Customer segmentation | Calculate Recency, Frequency and Monetary features; evaluate simple customer groups | Customer segment profiles |
+| 5. AI recommendations | Detect patterns with Python rules; pass evidence to an LLM for explanations and suggested actions | Evidence-backed recommendation engine |
+| 6. Simple application | Show KPIs, findings and recommendations in Streamlit | Working end-to-end demo |
+| 7. Testing and presentation | Test calculations and AI outputs; document limitations and business value | Portfolio-ready GitHub project |
 
-## Dataset and setup
+Build each phase only after the previous phase produces a working deliverable.
 
-The project uses the [Brazilian E-Commerce Public Dataset by Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
+## Technology stack
 
-Download the dataset from Kaggle, accept its terms, extract the CSV files, and place them in `data/raw/`. See [data/README.md](data/README.md) for the expected source tables.
+- **Python:** pandas, NumPy
+- **SQL database:** PostgreSQL
+- **Analysis:** SQL and Jupyter notebooks
+- **Machine learning:** scikit-learn for optional RFM clustering
+- **AI:** one LLM API, introduced after the metrics are validated
+- **Interface:** Streamlit
+- **Testing/version control:** pytest, Git and GitHub
 
-The repository does not include raw or processed data files. Do not commit credentials, private data, or large generated files.
+Keep the stack small. Add another library only when a specific project requirement needs it.
 
-### Run locally
+## Dataset and metric limitations
 
-Requires Python 3.10 or later.
+Olist is a historical Brazilian marketplace dataset. It is not live company data and does not establish current Olist performance.
+
+- Sum of order-item prices is **item sales value**, not automatically accounting revenue or profit.
+- Freight and payment amounts must be analysed separately.
+- Missing delivery timestamps may indicate cancelled, unavailable or undelivered orders; do not fill them blindly.
+- Customer segments and recommendations must be derived from actual results, not assumed in advance.
+- Recommendations are suggestions to test, not proof that a campaign or operational change will work.
+
+## Repository structure
+
+```text
+.
+├── data/                 # Dataset instructions; raw data stays local
+├── notebooks/            # Ordered Python analysis
+├── src/                  # Reusable Python logic
+├── sql/                  # Database setup and business queries
+├── ai/                   # Evidence-to-recommendation logic
+├── app/                  # Simple Streamlit application
+├── docs/                 # Definitions, architecture and findings
+├── reports/              # Data-quality and analysis reports
+├── tests/                # Tests for calculations and recommendations
+├── requirements.txt
+└── README.md
+```
+
+## Getting started
+
+Download the dataset from Kaggle, extract the CSV files into `data/raw/`, then install the dependencies:
 
 ```bash
 git clone https://github.com/dinesh8659/AI-Powered-E-commerce-Analytics-Business-Decision-Intelligence-Platform.git
 cd AI-Powered-E-commerce-Analytics-Business-Decision-Intelligence-Platform
-
 python -m venv .venv
-# macOS / Linux
-source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-
+source .venv/bin/activate  # Windows: .venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 jupyter lab
 ```
 
-Copy `.env.example` to `.env` when configuring local services. Never commit `.env`.
+See [data/README.md](data/README.md) for dataset placement and [docs/architecture.md](docs/architecture.md) for the current design.
 
-## Repository guide
+## Progress
 
-```text
-.
-├── data/                 # Dataset instructions; local data is git-ignored
-├── notebooks/            # Ordered, narrative analysis notebooks
-├── src/                  # Reusable Python modules
-├── sql/                  # Schema, transformations and analysis queries
-├── dashboards/           # Power BI deliverables and documentation
-├── app/                  # Streamlit / API application
-├── docs/                 # Architecture, definitions, findings and model notes
-├── tests/                # Automated tests
-├── requirements.txt
-├── .env.example
-└── README.md
-```
+- [x] Repository structure and initial documentation
+- [x] Phase 3 notebook created
+- [ ] Run data understanding against all nine CSV files
+- [ ] Complete data-quality report using actual outputs
+- [ ] Clean and validate data
+- [ ] Complete business analysis in Python and SQL
+- [ ] Build RFM customer profiles and evaluate segments
+- [ ] Build grounded AI recommendation engine
+- [ ] Build Streamlit demo and test end to end
 
-## Analytical standards
+## How to explain this project in an interview
 
-- Preserve source data; write cleaned outputs separately.
-- Check table grain, key uniqueness, join cardinality, missingness and date ranges before analysis.
-- Define each KPI, denominator, date field, currency treatment and exclusion explicitly.
-- Distinguish order value, item sales, freight, payment amounts, and revenue proxies.
-- Prevent target leakage and use time-aware validation where the prediction task requires it.
-- Treat correlations as associations, not proof of causation.
-- Compare models with appropriate baselines and report limitations, not just a headline score.
-- Ground AI responses in validated data and evaluate correctness before presenting recommendations.
-
-## Roadmap
-
-- [x] Create repository structure and project documentation
-- [ ] Inventory source files, columns, keys and table grain
-- [ ] Assess data quality and document cleaning decisions
-- [ ] Build reproducible sales, customer, product, seller and delivery analysis
-- [ ] Implement and test reusable Python transformations and KPIs
-- [ ] Design PostgreSQL schema and load curated tables
-- [ ] Write documented SQL business questions
-- [ ] Build and publish Power BI dashboards
-- [ ] Perform RFM analysis and evaluate customer segments
-- [ ] Investigate delivery prediction feasibility and evaluate a baseline
-- [ ] Build a grounded AI business assistant only after metric layer validation
-- [ ] Add application, tests, deployment and final walkthrough
+“I built an e-commerce analytics application using the Olist dataset. I use Python to inspect and prepare the data, PostgreSQL and SQL to calculate business metrics, and customer analysis to identify purchasing patterns. Then I use an AI recommendation layer to explain validated findings and suggest actions for a manager to investigate. I display the results in a simple Streamlit application.”
 
 ## Author
 
@@ -141,4 +139,5 @@ Copy `.env.example` to `.env` when configuring local services. Never commit `.en
 [GitHub](https://github.com/dinesh8659) · [LinkedIn](https://www.linkedin.com/in/dinesh-vardhan-818123209/)
 
 ---
-This is an independent educational portfolio project using a public historical dataset. It is not affiliated with Olist.
+
+Independent educational portfolio project using a public historical dataset. Not affiliated with Olist.
