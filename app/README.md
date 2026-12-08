@@ -1,19 +1,27 @@
-# Application layer
+# Streamlit application
 
-The application will be developed after core metrics and analytical workflows are validated.
+The application is the final presentation layer for the project. Keep it as one small Streamlit app rather than splitting the project into multiple services.
 
-## Planned components
+## Planned screens
 
-- Streamlit interface for selected business metrics, filters and explanations.
-- FastAPI endpoints only where a separate API adds value.
-- Optional grounded AI assistant for business Q&A or Text-to-SQL, introduced after the metric layer is stable.
+1. **Business overview:** selected order, item sales value, average order value and delivery KPIs.
+2. **Customer insights:** repeat-purchase measures and RFM segment profiles.
+3. **AI recommendations:** evidence observed in the data, why it matters, and possible actions to test.
 
-## Requirements
+## Recommendation workflow
 
-- Use environment variables for secrets.
-- Validate inputs and handle errors clearly.
-- Show the source, definition and reporting period for returned metrics.
-- Do not execute arbitrary model-generated SQL against production systems.
-- Restrict database access to read-only, allow-listed operations where applicable.
-- Evaluate AI outputs against known questions and expected results.
-- Document limitations and avoid presenting generated suggestions as guaranteed outcomes.
+1. SQL/Python calculates and validates the metrics.
+2. Python rules identify patterns that meet documented thresholds.
+3. The application packages the finding, comparison period and metric definition.
+4. One LLM API explains the finding and suggests a relevant action.
+5. The app displays the evidence beside the AI-generated suggestion.
+
+## Guardrails
+
+- Never ask the LLM to invent or calculate business metrics.
+- Clearly separate measured facts from possible causes and suggested actions.
+- Require the model to say when evidence is insufficient.
+- Treat recommendations as hypotheses to test, not guaranteed improvements.
+- Keep API keys in environment variables; never commit secrets.
+- Handle API failures and show the underlying measured finding even if AI is unavailable.
+- Test recommendations with representative findings and expected evidence.
