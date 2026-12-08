@@ -1,30 +1,27 @@
 # Jupyter notebooks
 
-Notebooks are the project's executable analysis narrative. Run them in order after downloading the dataset.
+Keep notebooks focused on one business question. Run them in order and publish only results that have been reproduced from the dataset.
 
 ## Planned sequence
 
 | Notebook | Purpose |
 |---|---|
-| `01_data_understanding.ipynb` | File inventory, missingness, duplicates, date ranges and relationship checks |
-| `02_data_quality.ipynb` | Missing values, duplicate keys, invalid values and relationship checks |
-| `03_data_cleaning.ipynb` | Reproducible cleaning and curated outputs |
-| `04_sales_and_revenue_analysis.ipynb` | Orders, item sales, freight, payments and time trends with precise definitions |
-| `05_customer_analysis.ipynb` | Customer activity, repeat purchase and cohort analysis where supported |
-| `06_product_and_seller_analysis.ipynb` | Category and seller performance |
-| `07_delivery_and_reviews.ipynb` | Delivery intervals, late deliveries and review associations |
-| `08_rfm_segmentation.ipynb` | RFM features, clustering and segment interpretation |
-| `09_delivery_modeling.ipynb` | Prediction feasibility, baseline, validation and error analysis |
+| `01_data_understanding.ipynb` | Inspect all source files, missing values, duplicates, date ranges and key relationships |
+| `02_data_cleaning.ipynb` | Clean data using documented business rules; preserve raw files |
+| `03_business_analysis.ipynb` | Analyse orders, item sales value, products, sellers, deliveries and reviews |
+| `04_customer_analysis.ipynb` | Analyse repeat purchases and calculate customer RFM features |
+| `05_customer_segmentation.ipynb` | Evaluate customer groups and interpret their actual behaviour |
+| `06_ai_recommendations.ipynb` | Prepare structured evidence and test the recommendation prompts/rules |
 
-The Phase 3 notebook generates `reports/data_quality_report.md` after it is run locally. Notebooks should be added as each stage is implemented; this list is a plan, not a claim that the notebooks already exist.
+The Phase 3 notebook creates `reports/data_quality_report.md` when executed. The sequence above is a plan; notebooks should be added as each stage is completed.
 
-## Notebook standards
+## Standards
 
-- Use relative paths from the repository root or a documented project configuration.
-- Start with the business question and end with findings, limitations and next actions.
-- Explain important transformations and metric definitions.
-- Avoid hard-coded personal machine paths.
+- Begin with a clear business question.
+- Explain important code, assumptions and metric definitions.
+- End with actual findings, limitations and possible next actions.
+- Use relative paths; avoid machine-specific paths.
+- Keep raw source files unchanged.
 - Set random seeds for reproducible experiments.
-- Restart the kernel and run all cells before committing.
-- Move stable reusable logic into `src/`.
-- Do not save raw customer records or large outputs in notebook cells.
+- Move reusable functions into `src/`.
+- Restart and run all cells before committing.
