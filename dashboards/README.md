@@ -1,27 +1,7 @@
-# Power BI dashboards
+# Dashboards folder — out of scope
 
-The dashboard layer will translate validated analytical outputs into decision-ready views.
+Power BI is intentionally excluded from the simplified project scope.
 
-## Planned reports
+The final project will present its metrics, customer insights and AI-generated recommendations in one Streamlit application. This avoids maintaining two presentation layers and keeps the end-to-end story easier to build and explain.
 
-### Executive overview
-Order volume, item sales value, freight, average order value and time trends. Labels must distinguish marketplace item value from accounting revenue.
-
-### Customer analytics
-New versus repeat customer activity, purchase frequency, RFM segments and cohort trends where the source supports them.
-
-### Product and seller performance
-Category contribution, product mix, seller concentration and order-item trends.
-
-### Operations and customer experience
-Delivery intervals, late-delivery patterns and review-score distributions.
-
-## Publishing checklist
-
-- Define every KPI, numerator, denominator and date field.
-- Show units, currency and reporting period.
-- Include useful filters and clear titles.
-- Avoid misleading dual axes and unnecessary decoration.
-- Validate totals against SQL/Python.
-- Add screenshots to this folder only after reports are built.
-- Do not publish customer-level data or confidential credentials.
+Do not spend time creating Power BI reports for this project.
