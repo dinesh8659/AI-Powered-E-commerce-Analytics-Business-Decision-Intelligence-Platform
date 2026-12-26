@@ -1,143 +1,149 @@
-# E-commerce Analytics & AI Recommendation System
+# AI-Powered E-commerce Analytics & Business Decision Intelligence
 
-A focused end-to-end portfolio project that turns Olist marketplace data into clear business findings and evidence-based recommendations.
+An end-to-end analytics application that helps e-commerce teams understand marketplace performance, identify operational and customer-experience problems, and turn validated data into practical business actions.
 
-**Dataset:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)  
-**Status:** In progress — currently in data understanding (Phase 3).
+Built with the Brazilian Olist marketplace dataset using **Python, PostgreSQL, SQL, Streamlit and an AI Business Assistant**.
+
+> **The idea:** Don't just show business metrics. Help a manager understand what the numbers mean, where to investigate, and what actions may be worth testing.
+
+---
 
 ## The business problem
 
-An e-commerce manager needs to understand what is happening across orders, products, customers and deliveries — and what actions may be worth testing.
+E-commerce businesses collect data across orders, products, customers, sellers, payments, deliveries and reviews. The challenge is turning those separate records into a clear picture of business performance.
 
-This project answers a small set of practical questions:
+A manager may see that sales are changing, repeat purchases are low, or customer reviews are weaker for delayed orders—but still need to spend time finding the relevant data, comparing segments and explaining what deserves attention.
 
-1. How are orders and item sales changing over time?
-2. Which product categories and sellers contribute most to item sales value?
-3. Which customers buy repeatedly, and which customer groups have different purchasing patterns?
-4. Where are delivery delays and poor review patterns concentrated?
-5. Based on these measured findings, what actions should the business investigate?
+This project addresses that problem by bringing marketplace analytics and AI-assisted business interpretation into one Streamlit application.
 
-**The final outcome:** a simple application that shows key findings and an AI-generated explanation with possible actions, supported by actual SQL/Python results.
+### Questions the application helps answer
 
-## What we are building
+- **Sales performance:** How much item sales value is being generated, and when does activity change?
+- **Customer retention:** How many customers return to make another purchase? Which customer groups may need attention?
+- **Delivery performance:** How often are orders delivered on time, and how do late deliveries relate to customer reviews?
+- **Product performance:** Which product categories contribute most to item sales?
+- **Business priorities:** Based on the measured results, what should a manager investigate next?
 
-| Component | Purpose |
+## What the application includes
+
+The current application has four main workspace sections:
+
+| Workspace | What it helps a manager understand |
 |---|---|
-| Python + Pandas | Load, inspect, clean and analyse Olist data |
-| PostgreSQL + SQL | Store clean tables and calculate trusted business metrics |
-| Customer analytics | Build RFM customer profiles and a manageable segmentation model |
-| AI recommendation engine | Turn measured findings into evidence-backed actions to investigate |
-| Streamlit | Provide one simple interface for metrics, findings and recommendations |
+| **Business Overview** | A high-level view of marketplace performance, including delivered orders, item sales, on-time delivery and customer reviews. It also highlights notable business signals. |
+| **Customer Insights** | Customer purchasing behaviour and customer segments, helping identify repeat-purchase patterns and groups that may deserve attention. |
+| **AI Recommendations** | Evidence-based business observations translated into practical actions or areas to investigate. Recommendations are intended as hypotheses to test, not guaranteed outcomes. |
+| **AI Business Assistant** | A conversational assistant that lets a user ask business questions in everyday language about sales, customers, delivery, reviews and business performance. It explains findings using the project's validated metrics. |
 
-No Power BI dashboard, separate prediction service, Text-to-SQL chatbot, RAG pipeline, or complex microservice architecture is required for this version.
+### Why the AI Business Assistant matters
 
-## Simple end-to-end workflow
+A dashboard can show *what* is happening, but a business user may still need help interpreting the results.
+
+The AI Business Assistant adds a natural-language interface to the analytics. A manager can ask questions such as:
+
+- Why are repeat purchases so low?
+- What should we investigate to improve delivery satisfaction?
+- Which customer segments deserve attention?
+- Which product categories have the highest item sales?
+
+The assistant responds with explanations grounded in the project's available business metrics. This makes the analysis easier to explore without requiring every user to write SQL or interpret charts independently.
+
+**The AI is an interpretation and decision-support layer.** Numerical findings should come from the underlying SQL/Python analysis; explanations and suggested actions should not be treated as proof of causation.
+
+---
+
+## Selected findings from the analysed dataset
+
+The following figures are from the current project analysis and describe the historical Olist dataset (2016–2018), not Olist's live or current business performance.
+
+| Metric | Project finding |
+|---|---:|
+| Delivered orders | **96,478** |
+| Item sales value | **R$13.22 million** |
+| On-time delivery rate | **91.88%** |
+| Average review for on-time deliveries | **4.30 / 5** |
+| Average review for late deliveries | **2.57 / 5** |
+| Review-score difference | **1.73 points** |
+| Repeat-customer rate | **3.00%** |
+
+### What these findings suggest
+
+1. **Repeat purchasing is an area to investigate.** The measured repeat-customer rate is 3.00%. This makes customer retention and the post-purchase experience useful areas for further analysis.
+2. **Delivery performance is associated with a clear review-score difference.** Orders delivered late have a lower average review score than orders delivered on time (2.57 versus 4.30). This is an observed relationship, not proof that delivery timing alone caused the difference.
+3. **The overview gives managers a starting point.** Sales, delivery and review indicators can be examined together instead of being treated as isolated numbers.
+
+The application is designed to help users move from these signals to more focused questions and evidence-informed next steps.
+
+---
+
+## How it works
 
 ```mermaid
 flowchart TD
-    A[Olist CSV files] --> B[Python: inspect and clean]
-    B --> C[PostgreSQL: clean tables]
-    C --> D[SQL: business metrics]
-    D --> E[Python: customer analysis and findings]
-    E --> F[Recommendation rules]
-    F --> G[LLM: explain evidence and suggest actions]
-    D --> H[Streamlit application]
-    G --> H
-    H --> I[Manager sees findings, evidence and suggested actions]
+    A[Olist public dataset] --> B[Python data preparation and analysis]
+    B --> C[PostgreSQL database]
+    C --> D[SQL business metrics and analysis]
+    D --> E[Streamlit dashboards and customer insights]
+    D --> F[Validated findings and evidence]
+    F --> G[AI recommendations]
+    F --> H[AI Business Assistant]
+    G --> I[Business user]
+    H --> I
+    E --> I
 ```
 
-**Important:** SQL and Python calculate the facts. The AI does not invent sales numbers or decide why something happened. It receives validated findings, explains them, and suggests actions clearly labelled as hypotheses to test.
+- **Python** is used for data preparation and analytical workflows.
+- **PostgreSQL and SQL** store and query the marketplace data and support business analysis.
+- **Streamlit** presents the results in an interactive application.
+- **The AI layer** helps explain the available evidence and formulate possible business actions.
 
-## Project phases
+## Technology
 
-| Phase | What we do | Deliverable |
-|---|---|---|
-| 1. Setup and dataset | Set up Python, download Olist and understand its tables | Project setup and data dictionary |
-| 2. Data quality and cleaning | Check missing values, duplicates, types, keys and clean the data | Reproducible cleaned datasets |
-| 3. Business analysis | Analyse sales, products, sellers, customers, deliveries and reviews in Python/SQL | A small set of validated KPIs and findings |
-| 4. Customer segmentation | Calculate Recency, Frequency and Monetary features; evaluate simple customer groups | Customer segment profiles |
-| 5. AI recommendations | Detect patterns with Python rules; pass evidence to an LLM for explanations and suggested actions | Evidence-backed recommendation engine |
-| 6. Simple application | Show KPIs, findings and recommendations in Streamlit | Working end-to-end demo |
-| 7. Testing and presentation | Test calculations and AI outputs; document limitations and business value | Portfolio-ready GitHub project |
+- Python
+- PostgreSQL
+- SQL
+- Streamlit
+- Pandas and NumPy
+- AI/LLM integration for the Business Assistant and recommendation explanations
+- Git and GitHub
 
-Build each phase only after the previous phase produces a working deliverable.
+---
 
-## Technology stack
+## Dataset
 
-- **Python:** pandas, NumPy
-- **SQL database:** PostgreSQL
-- **Analysis:** SQL and Jupyter notebooks
-- **Machine learning:** scikit-learn for optional RFM clustering
-- **AI:** one LLM API, introduced after the metrics are validated
-- **Interface:** Streamlit
-- **Testing/version control:** pytest, Git and GitHub
+This project uses the [Brazilian E-Commerce Public Dataset by Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 
-Keep the stack small. Add another library only when a specific project requirement needs it.
+It contains historical marketplace records covering orders, customers, order items, products, sellers, payments, reviews and logistics.
 
-## Dataset and metric limitations
+**Important context and limitations**
 
-Olist is a historical Brazilian marketplace dataset. It is not live company data and does not establish current Olist performance.
+- The dataset covers **2016–2018** and is historical, not live operational data.
+- Item sales value is calculated from order-item prices. It should not be interpreted as profit or accounting revenue.
+- A relationship between late delivery and lower review scores does not, by itself, establish causation.
+- Customer segments are analytical groupings based on observed purchasing behaviour, not fixed customer traits.
+- AI-generated explanations and recommendations are decision support. Business actions should be validated before implementation.
 
-- Sum of order-item prices is **item sales value**, not automatically accounting revenue or profit.
-- Freight and payment amounts must be analysed separately.
-- Missing delivery timestamps may indicate cancelled, unavailable or undelivered orders; do not fill them blindly.
-- Customer segments and recommendations must be derived from actual results, not assumed in advance.
-- Recommendations are suggestions to test, not proof that a campaign or operational change will work.
+## Running the project
 
-## Repository structure
+1. Clone this repository.
+2. Create and activate a Python virtual environment.
+3. Install the dependencies listed in `requirements.txt`.
+4. Configure the PostgreSQL connection and AI provider credentials using environment variables or your local secrets configuration.
+5. Make sure the required Olist tables are available in the configured database.
+6. Start the Streamlit application using the project's Streamlit entry-point file.
 
-```text
-.
-├── data/                 # Dataset instructions; raw data stays local
-├── notebooks/            # Ordered Python analysis
-├── src/                  # Reusable Python logic
-├── sql/                  # Database setup and business queries
-├── ai/                   # Evidence-to-recommendation logic
-├── app/                  # Simple Streamlit application
-├── docs/                 # Definitions, architecture and findings
-├── reports/              # Data-quality and analysis reports
-├── tests/                # Tests for calculations and recommendations
-├── requirements.txt
-└── README.md
-```
+Do not commit database passwords, API keys, `.env` files or private customer information to GitHub. The raw Olist dataset is distributed separately through Kaggle; follow the dataset instructions for access and setup.
 
-## Getting started
+## Project value
 
-Download the dataset from Kaggle, extract the CSV files into `data/raw/`, then install the dependencies:
+This project demonstrates how to connect data engineering, SQL analysis, customer analytics, business intelligence and generative AI in one practical workflow.
 
-```bash
-git clone https://github.com/dinesh8659/AI-Powered-E-commerce-Analytics-Business-Decision-Intelligence-Platform.git
-cd AI-Powered-E-commerce-Analytics-Business-Decision-Intelligence-Platform
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-jupyter lab
-```
-
-See [data/README.md](data/README.md) for dataset placement and [docs/architecture.md](docs/architecture.md) for the current design.
-
-## Progress
-
-- [x] Repository structure and initial documentation
-- [x] Phase 3 notebook created
-- [ ] Run data understanding against all nine CSV files
-- [ ] Complete data-quality report using actual outputs
-- [ ] Clean and validate data
-- [ ] Complete business analysis in Python and SQL
-- [ ] Build RFM customer profiles and evaluate segments
-- [ ] Build grounded AI recommendation engine
-- [ ] Build Streamlit demo and test end to end
-
-## How to explain this project in an interview
-
-“I built an e-commerce analytics application using the Olist dataset. I use Python to inspect and prepare the data, PostgreSQL and SQL to calculate business metrics, and customer analysis to identify purchasing patterns. Then I use an AI recommendation layer to explain validated findings and suggest actions for a manager to investigate. I display the results in a simple Streamlit application.”
+It is designed around a business user's questions—not just a collection of charts. The dashboards make performance visible, while the AI Business Assistant makes the findings easier to explore and understand.
 
 ## Author
 
-**Dinesh Vardhan Koppisetti**  
-[GitHub](https://github.com/dinesh8659) · [LinkedIn](https://www.linkedin.com/in/dinesh-vardhan-818123209/)
+**Dinesh Vardhan Koppisetti**
 
----
+[GitHub](https://github.com/dinesh8659) · [LinkedIn](https://www.linkedin.com/in/dinesh-vardhan-818123209/)
 
 Independent educational portfolio project using a public historical dataset. Not affiliated with Olist.
