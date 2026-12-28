@@ -1030,7 +1030,7 @@ Caveats:
             st.markdown(question)
         history_text = "\n".join(
             f"{'USER' if item['role'] == 'user' else 'ASSISTANT'}: {item['content']}"
-            for item in st.session_state.olist_chat_history[-9:-1]
+            for item in st.session_state.olist_chat_history[-5:-1]
         )
         prompt = f"""
 You are Olist AI Business Assistant, a practical e-commerce business analyst.
