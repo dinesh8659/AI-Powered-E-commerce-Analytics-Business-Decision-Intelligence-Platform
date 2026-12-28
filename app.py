@@ -328,15 +328,15 @@ def get_project_data():
     from src.data.load_data import load_data
     from src.data.clean_data import clean_data
 
-    source = clean_data(load_data())
-    customers = source["customers"].copy()
-    orders = source["orders"].copy()
-    items = source["order_items"].copy()
-    products = source["products"].copy()
-    sellers = source["sellers"].copy()
-    reviews = source["reviews"].copy()
-    geo = source["geolocation"].copy()
-    payments = source["payments"].copy()
+    source = clean_data(load_data(), copy_tables=False)
+    customers = source["customers"]
+    orders = source["orders"]
+    items = source["order_items"]
+    products = source["products"]
+    sellers = source["sellers"]
+    reviews = source["reviews"]
+    geo = source["geolocation"]
+    payments = source["payments"]
 
     for col in ["order_purchase_timestamp", "order_delivered_customer_date", "order_estimated_delivery_date"]:
         if col in orders:
@@ -414,7 +414,7 @@ def get_project_data():
     return {
         "customers": customers, "orders": orders, "items": items,
         "products": products, "sellers": sellers, "reviews": reviews,
-        "geo": geo, "payments": payments, "delivered": delivered,
+        "payments": payments, "delivered": delivered,
         "delivered_items": delivered_items, "customer_summary": customer_summary,
         "geo_avg": geo_avg, "customer_geo": customer_geo,
         "seller_geo": seller_geo, "order_customer": order_customer,
@@ -436,7 +436,6 @@ items = data["items"]
 products = data["products"]
 sellers = data["sellers"]
 reviews = data["reviews"]
-geo = data["geo"]
 payments = data["payments"]
 delivered = data["delivered"]
 delivered_items = data["delivered_items"]
