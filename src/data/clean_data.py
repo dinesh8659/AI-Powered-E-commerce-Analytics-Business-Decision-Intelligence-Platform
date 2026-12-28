@@ -2,17 +2,15 @@
 import pandas as pd
 
 
-def clean_data(tables):
-    """
-    Clean copies of the Olist datasets.
-    Original source tables remain unchanged.
-    """
+def clean_data(tables, copy_tables=True):
+    """Clean Olist datasets; optionally clean freshly loaded frames in place."""
 
-    # Create independent copies
-    cleaned = {
-        name: df.copy(deep=True)
-        for name, df in tables.items()
-    }
+    # Keep the safe copy-by-default behaviour for other callers. The Streamlit
+    # app passes freshly loaded tables and can avoid doubling peak memory.
+    cleaned = (
+        {name: df.copy(deep=True) for name, df in tables.items()}
+        if copy_tables else tables
+    )
 
     # 1. Convert order date columns
     order_date_columns = [
