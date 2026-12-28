@@ -127,6 +127,25 @@ st.markdown(
     .stNumberInput input,[data-testid="stChatInput"] textarea {
         color:#edf4ff !important; background:#10233b !important; border-color:rgba(148,181,220,.22) !important;
     }
+    /* Keep Streamlit's fixed chat-input area inside the dark app theme. */
+    [data-testid="stBottom"] {
+        background: linear-gradient(180deg, rgba(7,17,31,0), #081321 28%) !important;
+    }
+    [data-testid="stBottom"] > div {
+        background: transparent !important;
+    }
+    [data-testid="stChatInput"] {
+        background: #10233b !important;
+        border: 1px solid rgba(148,181,220,.22) !important;
+        border-radius: 14px !important;
+    }
+    [data-testid="stChatInput"] > div {
+        background: transparent !important;
+    }
+    [data-testid="stChatInput"] textarea {
+        background: transparent !important;
+        color: #edf4ff !important;
+    }
     [data-testid="stChatMessage"] { background:rgba(17,36,60,.75); border:1px solid var(--line); border-radius:14px; }
     [data-testid="stChatMessage"] p { color:#e2ecf9 !important; }
     [data-testid="stAlert"] { background:rgba(20,43,70,.9); border:1px solid var(--line); }
