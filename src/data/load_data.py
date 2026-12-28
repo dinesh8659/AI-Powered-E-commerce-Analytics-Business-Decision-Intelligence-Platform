@@ -35,10 +35,14 @@ def load_data():
                 f"Missing file: {file_path}"
             )
 
-        df = pd.read_csv(
-            file_path,
-            low_memory=False
-        )
+        read_options = {"low_memory": False}
+        if name == "geolocation":
+            read_options["usecols"] = [
+                "geolocation_zip_code_prefix",
+                "geolocation_lat",
+                "geolocation_lng",
+            ]
+        df = pd.read_csv(file_path, **read_options)
 
         tables[name] = df
 
