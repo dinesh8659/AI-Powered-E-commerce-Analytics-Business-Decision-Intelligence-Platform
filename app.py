@@ -324,10 +324,102 @@ def map_view(df, lat_col="lat", lng_col="lng"):
 # ---------- Load and clean source data ----------
 @st.cache_data(show_spinner="Loading and preparing Olist datasets...")
 def get_project_data():
+    """Load, clean and prepare the shared analytical tables once per app cache."""
     from src.data.load_data import load_data
     from src.data.clean_data import clean_data
-    raw = load_data()
-    return clean_data(raw)
+
+    source = clean_data(load_data())
+    customers = source["customers"].copy()
+    orders = source["orders"].copy()
+    items = source["order_items"].copy()
+    products = source["products"].copy()
+    sellers = source["sellers"].copy()
+    reviews = source["reviews"].copy()
+    geo = source["geolocation"].copy()
+    payments = source["payments"].copy()
+
+    for col in ["order_purchase_timestamp", "order_delivered_customer_date", "order_estimated_delivery_date"]:
+        if col in orders:
+            orders[col] = pd.to_datetime(orders[col], errors="coerce")
+    for col in ["price", "freight_value"]:
+        if col in items:
+            items[col] = pd.to_numeric(items[col], errors="coerce")
+    if "review_score" in reviews:
+        reviews["review_score"] = pd.to_numeric(reviews["review_score"], errors="coerce")
+
+    delivered = orders.loc[orders["order_status"].eq("delivered")].copy()
+    delivered = delivered.dropna(subset=["order_id"])
+    delivered["delivery_days"] = (
+        delivered["order_delivered_customer_date"] - delivered["order_purchase_timestamp"]
+    ).dt.total_seconds() / 86400
+    delivered["is_late"] = (
+        delivered["order_delivered_customer_date"] > delivered["order_estimated_delivery_date"]
+    )
+    delivered["purchase_month"] = delivered["order_purchase_timestamp"].dt.to_period("M").dt.to_timestamp()
+
+    delivered_items = items.merge(
+        delivered[["order_id", "customer_id", "purchase_month", "is_late"]],
+        on="order_id", how="inner"
+    )
+    delivered_items["item_sales"] = delivered_items["price"].fillna(0)
+    delivered_items["freight_value"] = delivered_items["freight_value"].fillna(0)
+
+    customer_orders = delivered.groupby("customer_id").agg(
+        order_count=("order_id", "nunique"),
+        first_purchase=("order_purchase_timestamp", "min"),
+        last_purchase=("order_purchase_timestamp", "max"),
+    ).reset_index()
+    customer_spend = delivered_items.groupby("customer_id", as_index=False).agg(
+        item_spend=("item_sales", "sum"),
+        item_count=("order_item_id", "count"),
+    )
+    customer_summary = customer_orders.merge(customer_spend, on="customer_id", how="left")
+    customer_summary["customer_type"] = np.where(
+        customer_summary["order_count"] > 1, "Repeat", "One-time"
+    )
+
+    geo_avg = geo_average(geo)
+    customer_geo_base = customers[
+        ["customer_id", "customer_zip_code_prefix", "customer_state"]
+    ].drop_duplicates("customer_id")
+    customer_geo = with_geo(customer_geo_base, "customer_zip_code_prefix", geo_avg)
+    seller_geo_base = sellers[
+        ["seller_id", "seller_zip_code_prefix", "seller_state"]
+    ].drop_duplicates("seller_id")
+    seller_geo = with_geo(seller_geo_base, "seller_zip_code_prefix", geo_avg)
+
+    order_customer = delivered.merge(
+        customers[["customer_id", "customer_zip_code_prefix", "customer_state"]],
+        on="customer_id", how="left"
+    )
+    order_customer = order_customer.merge(
+        customer_geo[["customer_id", "lat", "lng"]].rename(
+            columns={"lat": "customer_lat", "lng": "customer_lng"}
+        ),
+        on="customer_id", how="left"
+    )
+    item_geo = delivered_items.merge(
+        sellers[["seller_id", "seller_zip_code_prefix", "seller_state"]],
+        on="seller_id", how="left"
+    )
+    item_geo = item_geo.merge(
+        products[["product_id", "product_category_name"]],
+        on="product_id", how="left"
+    )
+    item_geo = item_geo.merge(
+        customers[["customer_id", "customer_state"]],
+        on="customer_id", how="left"
+    )
+
+    return {
+        "customers": customers, "orders": orders, "items": items,
+        "products": products, "sellers": sellers, "reviews": reviews,
+        "geo": geo, "payments": payments, "delivered": delivered,
+        "delivered_items": delivered_items, "customer_summary": customer_summary,
+        "geo_avg": geo_avg, "customer_geo": customer_geo,
+        "seller_geo": seller_geo, "order_customer": order_customer,
+        "item_geo": item_geo,
+    }
 
 
 try:
@@ -338,79 +430,22 @@ except Exception as exc:
     st.info("Check that the nine CSV files are inside the project's Data/ folder.")
     st.stop()
 
-customers = data["customers"].copy()
-orders = data["orders"].copy()
-items = data["order_items"].copy()
-products = data["products"].copy()
-sellers = data["sellers"].copy()
-reviews = data["reviews"].copy()
-geo = data["geolocation"].copy()
-payments = data["payments"].copy()
-
-# Ensure expected data types and safe derived fields
-for col in ["order_purchase_timestamp", "order_delivered_customer_date", "order_estimated_delivery_date"]:
-    if col in orders:
-        orders[col] = pd.to_datetime(orders[col], errors="coerce")
-for col in ["price", "freight_value"]:
-    if col in items:
-        items[col] = pd.to_numeric(items[col], errors="coerce")
-if "review_score" in reviews:
-    reviews["review_score"] = pd.to_numeric(reviews["review_score"], errors="coerce")
-
-delivered = orders[orders["order_status"].eq("delivered")].copy()
-delivered = delivered.dropna(subset=["order_id"])
-delivered["delivery_days"] = (
-    delivered["order_delivered_customer_date"] - delivered["order_purchase_timestamp"]
-).dt.total_seconds() / 86400
-delivered["is_late"] = (
-    delivered["order_delivered_customer_date"] > delivered["order_estimated_delivery_date"]
-)
-delivered["purchase_month"] = delivered["order_purchase_timestamp"].dt.to_period("M").dt.to_timestamp()
-
-delivered_items = items.merge(
-    delivered[["order_id", "customer_id", "purchase_month", "is_late"]],
-    on="order_id", how="inner"
-)
-delivered_items["item_sales"] = delivered_items["price"].fillna(0)
-delivered_items["freight_value"] = delivered_items["freight_value"].fillna(0)
-
-customer_orders = delivered.groupby("customer_id").agg(
-    order_count=("order_id", "nunique"),
-    first_purchase=("order_purchase_timestamp", "min"),
-    last_purchase=("order_purchase_timestamp", "max"),
-).reset_index()
-customer_spend = delivered_items.groupby("customer_id", as_index=False).agg(
-    item_spend=("item_sales", "sum"),
-    item_count=("order_item_id", "count"),
-)
-customer_summary = customer_orders.merge(customer_spend, on="customer_id", how="left")
-customer_summary["customer_type"] = np.where(customer_summary["order_count"] > 1, "Repeat", "One-time")
-
-# Geolocation: one averaged coordinate per postal prefix
-geo_avg = geo_average(geo)
-customer_geo_base = customers[["customer_id", "customer_zip_code_prefix", "customer_state"]].drop_duplicates("customer_id")
-customer_geo = with_geo(customer_geo_base, "customer_zip_code_prefix", geo_avg)
-seller_geo_base = sellers[["seller_id", "seller_zip_code_prefix", "seller_state"]].drop_duplicates("seller_id")
-seller_geo = with_geo(seller_geo_base, "seller_zip_code_prefix", geo_avg)
-
-# Orders and item-level facts with location/state
-order_customer = delivered.merge(
-    customers[["customer_id", "customer_zip_code_prefix", "customer_state"]],
-    on="customer_id", how="left"
-)
-order_customer = order_customer.merge(
-    customer_geo[["customer_id", "lat", "lng"]].rename(columns={"lat": "customer_lat", "lng": "customer_lng"}),
-    on="customer_id", how="left"
-)
-item_geo = delivered_items.merge(
-    sellers[["seller_id", "seller_zip_code_prefix", "seller_state"]], on="seller_id", how="left"
-)
-item_geo = item_geo.merge(
-    products[["product_id", "product_category_name"]], on="product_id", how="left"
-)
-item_geo = item_geo.merge(
-    customers[["customer_id", "customer_state"]], on="customer_id", how="left"
-)
+customers = data["customers"]
+orders = data["orders"]
+items = data["items"]
+products = data["products"]
+sellers = data["sellers"]
+reviews = data["reviews"]
+geo = data["geo"]
+payments = data["payments"]
+delivered = data["delivered"]
+delivered_items = data["delivered_items"]
+customer_summary = data["customer_summary"]
+geo_avg = data["geo_avg"]
+customer_geo = data["customer_geo"]
+seller_geo = data["seller_geo"]
+order_customer = data["order_customer"]
+item_geo = data["item_geo"]
 
 # ---------- Sidebar ----------
 with st.sidebar:
