@@ -387,7 +387,7 @@ with st.sidebar:
     st.markdown("---")
     st.markdown('<div class="side-caption">TECH STACK</div>', unsafe_allow_html=True)
 
-    st.markdown("**Programming & Database**  \nPython · SQL · PostgreSQL")
+    st.markdown("**Programming & Data**  \nPython · Pandas · NumPy")
 
     st.markdown("**Data Analytics**  \nPandas · NumPy")
 
