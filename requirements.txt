@@ -1,24 +1,7 @@
-# Core data analysis
-pandas>=2.2,<3.0
-numpy>=1.26,<3.0
-tabulate>=0.9
-
-# Notebook environment and charts
-jupyterlab>=4.2
-ipykernel>=6.29
-matplotlib>=3.8
-seaborn>=0.13
-
-# PostgreSQL connection
-SQLAlchemy>=2.0
-psycopg[binary]>=3.2
-python-dotenv>=1.0
-
-# Optional customer segmentation
-scikit-learn>=1.5
-
-# Final simple interface and tests
-streamlit>=1.36
-pytest>=8.0
-
-# Install the selected LLM provider's SDK when the AI phase begins.
+streamlit==1.50.0
+pandas==2.3.3
+numpy==2.0.2
+groq==1.0.0
+python-dotenv==1.2.1
+plotly==7.1.0
+pydeck==0.9.3

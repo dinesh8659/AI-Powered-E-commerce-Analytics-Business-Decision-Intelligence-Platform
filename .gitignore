@@ -51,3 +51,8 @@ artifacts/
 
 # Power BI temporary/backup files
 *.pbix~
+
+# Olist datasets are included for Streamlit Cloud deployment
+
+# Local backup
+app_before_tech_stack.py
