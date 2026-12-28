@@ -145,6 +145,29 @@ st.markdown(
     [data-testid="stChatInput"] textarea {
         background: transparent !important;
         color: #edf4ff !important;
+        -webkit-text-fill-color: #edf4ff !important;
+        caret-color: #45d6e8 !important;
+    }
+    /* Streamlit chat input uses nested BaseWeb wrappers; style those too. */
+    [data-testid="stChatInput"] form,
+    [data-testid="stChatInput"] [data-baseweb="textarea"],
+    [data-testid="stChatInput"] [data-baseweb="base-input"],
+    [data-testid="stChatInput"] [data-baseweb="input"],
+    [data-testid="stChatInput"] [data-testid="stChatInputSubmitButton"] {
+        background: #10233b !important;
+        background-color: #10233b !important;
+        color: #edf4ff !important;
+        border-color: rgba(148,181,220,.28) !important;
+        box-shadow: none !important;
+    }
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #91a6c2 !important;
+        -webkit-text-fill-color: #91a6c2 !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stChatInput"] button svg {
+        fill: #edf4ff !important;
+        color: #edf4ff !important;
     }
     [data-testid="stChatMessage"] { background:rgba(17,36,60,.75); border:1px solid var(--line); border-radius:14px; }
     [data-testid="stChatMessage"] p { color:#e2ecf9 !important; }
