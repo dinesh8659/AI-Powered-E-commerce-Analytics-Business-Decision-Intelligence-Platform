@@ -461,17 +461,25 @@ with st.sidebar:
     st.markdown("**Dataset**  \nBrazilian Olist marketplace")
     st.markdown("**Analysis period**  \n2016–2018")
     st.markdown("---")
-    st.markdown('<div class="side-caption">TECH STACK</div>', unsafe_allow_html=True)
+    st.markdown('<div class="side-caption">TECH STACK & SKILLS</div>', unsafe_allow_html=True)
 
     st.markdown("**Programming**  \nPython")
 
-    st.markdown("**Data Analytics**  \nPandas · NumPy")
+    st.markdown("**Data Analysis & Processing**  \nPandas · NumPy · EDA · Data cleaning · Preprocessing")
 
-    st.markdown("**Dashboard & Visualization**  \nStreamlit · Plotly · PyDeck")
+    st.markdown("**Database & Querying**  \nSQL · PostgreSQL")
 
-    st.markdown("**Generative AI**  \nGroq API · GPT-OSS-20B · LLMs")
+    st.markdown("**Dashboard & Visualisation**  \nStreamlit · Plotly · PyDeck · KPI reporting")
 
-    st.markdown("**Development Tools**  \nGit · GitHub · Python-dotenv")
+    st.markdown("**Generative AI**  \nGroq API · GPT-OSS-20B · LLM integration · Natural-language business analysis")
+
+    st.markdown("**Business Analytics**  \nSales analysis · Customer segmentation · RFM · Retention · Delivery performance · Review analysis")
+
+    st.markdown("**Additional Skills**  \nGeospatial analysis · Business insights · Evidence-based recommendations · Data storytelling")
+
+    st.markdown("**Development Tools**  \nGit · GitHub · VS Code · Python-dotenv")
+
+    st.caption("PostgreSQL and SQL were used/explored in the wider project workflow. The deployed app currently loads CSV files with Pandas.")
 
     st.markdown("---")
 
