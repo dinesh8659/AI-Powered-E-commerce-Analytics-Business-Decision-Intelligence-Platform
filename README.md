@@ -2,6 +2,8 @@
 
 An interactive Streamlit application that turns the Brazilian Olist marketplace dataset into business insights about sales, customers, delivery performance and customer experience — with a Groq-powered AI assistant to help users explore the findings in plain language.
 
+**🚀 Live deployment:** [https://mtwvuiuegjtarfastrzhld.streamlit.app/](https://mtwvuiuegjtarfastrzhld.streamlit.app/)
+
 > **In one sentence:** I built a business-facing analytics app that helps an e-commerce manager move from scattered marketplace data to measurable performance signals, focused investigation questions and practical actions to test.
 
 ## The business problem I addressed
