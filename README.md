@@ -100,16 +100,53 @@ The AI features use the Groq API with the `openai/gpt-oss-20b` model.
 
 The AI Business Assistant receives a defined set of calculated business metrics and caveats. It is not a general-purpose SQL agent and does not run arbitrary database queries.
 
-## Technology
+## Technology stack
 
-- **Language and analysis:** Python, Pandas, NumPy
-- **Application:** Streamlit
-- **Visualisation:** Plotly, PyDeck
-- **Generative AI:** Groq API, GPT-OSS-20B
-- **Configuration:** python-dotenv
-- **Version control:** Git, GitHub
+| Area | Technologies |
+|---|---|
+| Programming | Python |
+| Data analysis and processing | Pandas, NumPy |
+| Database and querying | SQL, PostgreSQL (used/explored in the wider project workflow) |
+| Application development | Streamlit |
+| Data visualisation | Plotly, PyDeck |
+| Generative AI | Groq API, GPT-OSS-20B |
+| Configuration | python-dotenv |
+| Version control and development | Git, GitHub, VS Code |
 
-**Implementation note:** SQL and PostgreSQL were explored in the wider project workflow, but the currently published Streamlit application reads the included CSV files directly. PostgreSQL is not a runtime dependency of this version.
+**Runtime note:** The currently published Streamlit application loads the included CSV files and processes them with Pandas. It does not connect to PostgreSQL at runtime; PostgreSQL and SQL belong to the wider project workflow, not the deployed app's current data pipeline.
+
+## Skills demonstrated
+
+### Data analytics
+- Exploratory data analysis (EDA)
+- Data cleaning, preprocessing and transformation
+- KPI definition, calculation and business performance analysis
+- Sales, order and revenue-value analysis
+- Customer behaviour, repeat-purchase and retention analysis
+- RFM-based customer segmentation
+- Delivery performance and customer-review analysis
+- Geospatial analysis of customer, seller and regional order patterns
+
+### Business intelligence and visualisation
+- Interactive dashboard development
+- Business performance monitoring and KPI reporting
+- Data visualisation and trend analysis
+- Translating analytical findings into business insights
+- Data storytelling for business users
+
+### Generative AI and business recommendations
+- Integrating an LLM through the Groq API
+- Natural-language interaction with prepared business metrics
+- AI-assisted analysis and explanation of analytical findings
+- Evidence-based business recommendations
+- Identifying investigation opportunities and proposing actions to test
+- Communicating assumptions, caveats and limitations in AI-generated output
+
+### Development and workflow
+- Python application development
+- Working with multi-table datasets
+- Git-based version control and GitHub repository management
+- Building and deploying a Streamlit application
 
 ## Dataset
 
