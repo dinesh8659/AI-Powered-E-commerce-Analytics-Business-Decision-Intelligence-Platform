@@ -463,23 +463,19 @@ with st.sidebar:
     st.markdown("---")
     st.markdown('<div class="side-caption">TECH STACK & SKILLS</div>', unsafe_allow_html=True)
 
-    st.markdown("**Programming**  \nPython")
+    st.markdown("**Core:** Python · SQL · PostgreSQL")
 
-    st.markdown("**Data Analysis & Processing**  \nPandas · NumPy · EDA · Data cleaning · Preprocessing")
+    st.markdown("**Analytics:** Pandas · NumPy · EDA · RFM · KPI analysis")
 
-    st.markdown("**Database & Querying**  \nSQL · PostgreSQL")
+    st.markdown("**Visualisation:** Streamlit · Plotly · PyDeck")
 
-    st.markdown("**Dashboard & Visualisation**  \nStreamlit · Plotly · PyDeck · KPI reporting")
+    st.markdown("**AI:** Groq API · GPT-OSS-20B · LLM integration")
 
-    st.markdown("**Generative AI**  \nGroq API · GPT-OSS-20B · LLM integration · Natural-language business analysis")
+    st.markdown("**Business:** Customer retention · Sales · Delivery · Geospatial analysis · AI recommendations")
 
-    st.markdown("**Business Analytics**  \nSales analysis · Customer segmentation · RFM · Retention · Delivery performance · Review analysis")
+    st.markdown("**Tools:** Git · GitHub · VS Code")
 
-    st.markdown("**Additional Skills**  \nGeospatial analysis · Business insights · Evidence-based recommendations · Data storytelling")
-
-    st.markdown("**Development Tools**  \nGit · GitHub · VS Code · Python-dotenv")
-
-    st.caption("PostgreSQL and SQL were used/explored in the wider project workflow. The deployed app currently loads CSV files with Pandas.")
+    st.caption("The deployed app uses CSV files and Pandas; PostgreSQL was explored in the wider project workflow.")
 
     st.markdown("---")
 
