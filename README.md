@@ -28,6 +28,28 @@ I developed a four-part analytics application:
 | **AI Recommendations** | Presents a selected delivery/review finding and uses an LLM to explain its business relevance, suggest an action to test and describe limitations. | Makes an analytical finding easier to translate into a testable business action. |
 | **AI Business Assistant** | Answers natural-language questions about sales, customers, delivery, reviews and product categories using metrics calculated from the loaded dataset. | Lets a business user explore the analysis without writing Python or SQL queries. |
 
+## Application screenshots
+
+**Business Overview** — headline marketplace KPIs and the monthly sales and order trend.
+
+![Business Overview dashboard with headline KPIs and monthly sales trend](docs/images/01-business-overview.png)
+
+**Customer Insights — geography** — customer density and seller distribution across Brazil, using postal-code-prefix coordinates.
+
+![Customer density and seller distribution maps across Brazil](docs/images/02-customer-geography.png)
+
+**Customer Insights — sales and segments** — item sales by Brazilian state and RFM customer segments.
+
+![Item sales by Brazilian state and RFM customer segment charts](docs/images/03-sales-by-state-and-rfm.png)
+
+**AI Business Assistant** — the starting screen with suggested questions.
+
+![AI Business Assistant start screen with suggested questions](docs/images/04-ai-assistant-start.png)
+
+**AI Business Assistant — answer** — a structured answer listing problems to investigate, with supporting data and next checks.
+
+![AI Business Assistant answer listing major problems to investigate](docs/images/05-ai-assistant-answer.png)
+
 ## What the analysis found
 
 The application analyses historical Olist marketplace records from **2016–2018**. These are findings from that dataset, not live or current Olist business metrics.
